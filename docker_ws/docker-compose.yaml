@@ -1,0 +1,19 @@
+version: '3'
+
+services:
+  sensor_ros2:
+    container_name: sensor
+    restart: always
+    build:
+      dockerfile: Dockerfile
+    volumes:
+      - /dev:/dev/
+      - ~/radar_ws:/radar_ws:rw
+      - ~/amr_ws:/amr_ws:rw
+    network_mode: host
+    ipc: host
+    group_add:
+      - dialout
+    privileged: true
+    command: bash -c "
+      tail -f /dev/null"
