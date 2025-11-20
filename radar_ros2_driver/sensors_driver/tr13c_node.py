@@ -35,7 +35,7 @@ class RadarNode(Node):
 
         # Set radar config
         self.config = FmcwSimpleSequenceConfig(
-            frame_repetition_time_s=1/10,
+            frame_repetition_time_s=1/20,
             chirp_repetition_time_s=600e-6,
             num_chirps=64,
             tdm_mimo=False,

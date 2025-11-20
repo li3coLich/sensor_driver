@@ -68,6 +68,27 @@ RUN apt install -y
 #required for navsat driver
 RUN python3 -m pip install transforms3d
 
+RUN mkdir /radar_ws && git clone https://github.com/li3coLich/sensor_driver.git
+
+## Set up environment
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        python3-pip python3-venv cmake ca-certificates && \
+    rm -rf /var/lib/apt/lists/*
+
+RUN python3 -m pip install --no-cache-dir --upgrade pip setuptools wheel && \
+    python3 -m pip install --no-cache-dir numpy
+
+# RUN cd /radar_ws/sensor_driver/radar_ros2_driver/radar_python_wheels && python3 -m pip install ifxradarsdk-3.6.4-py3-none-linux_aarch64.whl
+
+RUN sudo apt-get install cmake -y
+RUN sudo apt-get install libusb-1.0-0-dev -y 
+RUN sudo apt-get install libjpeg-dev -y 
+
+# WORKDIR /radar_ws/sensor_driver/radar_ros2_driver/3rd_party/libuvc
+# RUN rm -rf build && mkdir build && cd build && cmake .. && make && sudo make install && sudo ldconfig -var
+
+WORKDIR /
 RUN echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
 
 RUN apt-get update
